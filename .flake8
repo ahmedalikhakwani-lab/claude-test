@@ -1,0 +1,7 @@
+[flake8]
+max-line-length = 100
+extend-ignore = E203, W503, E501
+exclude = .venv,.git,build,dist,artifacts,data,__pycache__
+per-file-ignores =
+    tests/*:E402
+    noshow_iq/__init__.py:F401
