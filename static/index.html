@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NoShowIQ — Appointment Risk Predictor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>NoShowIQ</h1>
+    <p class="tagline">Predict whether a patient will skip their appointment.</p>
+    <nav>
+      <button data-tab="predict" class="active">Predict</button>
+      <button data-tab="history">History</button>
+      <button data-tab="stats">Stats</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="predict" class="tab active">
+      <form id="predict-form">
+        <div class="grid">
+          <label>Gender
+            <select name="gender" required>
+              <option value="F">Female</option>
+              <option value="M">Male</option>
+            </select>
+          </label>
+          <label>Age
+            <input type="number" name="age" min="0" max="110" value="34" required>
+          </label>
+          <label>Scheduled day
+            <input type="datetime-local" name="scheduled_day" required>
+          </label>
+          <label>Appointment day
+            <input type="datetime-local" name="appointment_day" required>
+          </label>
+          <label>Neighbourhood
+            <input type="text" name="neighbourhood" value="JARDIM CAMBURI">
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>Conditions &amp; flags</legend>
+          <label><input type="checkbox" name="scholarship"> Scholarship</label>
+          <label><input type="checkbox" name="hypertension"> Hypertension</label>
+          <label><input type="checkbox" name="diabetes"> Diabetes</label>
+          <label><input type="checkbox" name="alcoholism"> Alcoholism</label>
+          <label><input type="checkbox" name="handicap"> Handicap</label>
+          <label><input type="checkbox" name="sms_received" checked> SMS received</label>
+        </fieldset>
+
+        <button type="submit">Predict</button>
+      </form>
+
+      <div id="result" class="result hidden">
+        <div class="risk-badge" id="risk-badge">—</div>
+        <div class="probability">Probability: <span id="probability">—</span></div>
+        <div class="recommendation" id="recommendation">—</div>
+      </div>
+    </section>
+
+    <section id="history" class="tab">
+      <h2>Last 20 predictions</h2>
+      <table id="history-table">
+        <thead>
+          <tr><th>Time</th><th>Risk</th><th>Probability</th><th>Recommendation</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="stats" class="tab">
+      <h2>Aggregate stats</h2>
+      <div id="stats-cards" class="cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>NoShowIQ &middot; <a href="/docs">API docs</a> &middot; <a href="/health">/health</a></small>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
